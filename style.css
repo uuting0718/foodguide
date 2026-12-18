@@ -13,7 +13,7 @@ main{max-width:1100px;margin:auto;padding:16px}
 input,select{padding:11px 16px;border-radius:999px;border:1px solid #d7ccc8;font-size:16px;background:#fff}
 #q{flex:1;min-width:220px}.chip{background:#fff;color:#3e2723;border:1px solid #ffcc80}
 .chip.on{background:#fb8c00;color:#fff}.count{color:#6d4c41}
-#map{width:100%;height:520px;border-radius:20px;box-shadow:0 4px 18px #0002;z-index:1}
+#map{width:100%;height:auto;border-radius:20px;box-shadow:0 4px 18px #0002}
 .muted{color:#795548;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:16px 0}
 .card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 3px 12px #0001;text-align:left;color:inherit;width:100%}
@@ -27,15 +27,17 @@ a.maps{display:inline-block;background:#fb8c00;color:#fff;text-decoration:none;b
 .mapbar{align-items:center}.legend{font-size:14px;color:#6d4c41}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 4px;vertical-align:-1px}
 .dot.core{background:#fb8c00}.dot.basic{background:#bdbdbd}
-/* Leaflet 互動地圖：暖色 Q 版標記 */
-.food-pin{background:#fb8c00;color:#fff;border:2px solid #fff;border-radius:50% 50% 50% 6px;
-  width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:17px;
-  box-shadow:0 3px 8px #0004;transform:rotate(-45deg)}
-.food-pin span{transform:rotate(45deg)}
-.food-pin.basic{background:#bdbdbd}
-.campus-pin{background:#1565c0;color:#fff;border:3px solid #fff;border-radius:50%;
-  width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:21px;
-  box-shadow:0 3px 10px #0005}
-.leaflet-popup-content{font-family:system-ui,"Noto Sans TC",sans-serif;font-size:15px;line-height:1.5}
-.leaflet-popup-content button{margin-top:8px;padding:8px 16px;font-size:14px}
-@media(max-width:480px){#map{height:420px}}
+/* Q 版美食地圖：只留道路、店家、臺北大學 */
+#map{background:linear-gradient(#fff6df,#eef7df);border:3px solid #ffe0b2}
+.road-case{fill:none;stroke:#f3c98b;stroke-linecap:round;stroke-linejoin:round}
+.road-line{fill:none;stroke:#fffdf7;stroke-linecap:round;stroke-linejoin:round}
+.road-name{font-size:15px;font-weight:800;fill:#a9713d;paint-order:stroke;stroke:#fff8ec;stroke-width:4px}
+.campus-shape{fill:#cdeac0;stroke:#8fbf7f;stroke-width:3}
+.campus-label{font-size:21px;font-weight:900;fill:#2e5e33;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.store-pin{cursor:pointer}
+.store-pin .bubble{fill:#fff;stroke:#fb8c00;stroke-width:3;filter:drop-shadow(0 3px 4px #0003)}
+.store-pin.basic .bubble{stroke:#bdbdbd}
+.store-pin text{pointer-events:none}
+.store-name{font-size:13px;font-weight:800;fill:#4e342e;paint-order:stroke;stroke:#fff8ec;stroke-width:4px}
+.store-pin:hover .bubble{stroke:#e65100;stroke-width:5}
+.tree{font-size:20px;opacity:.85}
